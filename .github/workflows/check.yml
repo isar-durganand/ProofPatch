@@ -19,9 +19,13 @@ jobs:
       - run: python tests/browser.py
       - run: python reproduce.py
       - run: python tests/report.py
+      - run: python tests/diagnosis_test.py
+      - run: python repair.py --report runs/latest/replay.json
+      - run: python tests/repair_view.py
       - uses: actions/upload-artifact@v4
         with:
           name: checkout-replay
           path: |
             runs/latest/replay.html
             runs/latest/replay.json
+            runs/repair/
