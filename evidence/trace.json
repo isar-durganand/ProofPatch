@@ -1,0 +1,121 @@
+{
+  "index": 7,
+  "tests": [
+    {
+      "name": "Remove the speaker",
+      "cart": {
+        "initial": 320000,
+        "current": 240000,
+        "rate": 10
+      },
+      "expected": 216000,
+      "before": 208000,
+      "after": 216000,
+      "pass": true
+    },
+    {
+      "name": "Remove the headphones",
+      "cart": {
+        "initial": 320000,
+        "current": 80000,
+        "rate": 10
+      },
+      "expected": 72000,
+      "before": 48000,
+      "after": 72000,
+      "pass": true
+    },
+    {
+      "name": "Change quantity",
+      "cart": {
+        "initial": 320000,
+        "current": 560000,
+        "rate": 10
+      },
+      "expected": 504000,
+      "before": 528000,
+      "after": 504000,
+      "pass": true
+    },
+    {
+      "name": "Keep both items",
+      "cart": {
+        "initial": 320000,
+        "current": 320000,
+        "rate": 10
+      },
+      "expected": 288000,
+      "before": 288000,
+      "after": 288000,
+      "pass": true
+    },
+    {
+      "name": "Empty the basket",
+      "cart": {
+        "initial": 320000,
+        "current": 0,
+        "rate": 10
+      },
+      "expected": 0,
+      "before": -32000,
+      "after": 0,
+      "pass": true
+    },
+    {
+      "name": "Skip the coupon",
+      "cart": {
+        "initial": 320000,
+        "current": 240000,
+        "rate": 0
+      },
+      "expected": 240000,
+      "before": 240000,
+      "after": 240000,
+      "pass": true
+    },
+    {
+      "name": "Round half a paisa",
+      "cart": {
+        "initial": 105,
+        "current": 105,
+        "rate": 10
+      },
+      "expected": 94,
+      "before": 94,
+      "after": 94,
+      "pass": true
+    },
+    {
+      "name": "Recorded basket",
+      "cart": {
+        "initial": 320000,
+        "current": 240000,
+        "rate": 10
+      },
+      "expected": 216000,
+      "before": 208000,
+      "after": 216000,
+      "pass": true
+    }
+  ],
+  "reproduced": true,
+  "verified": true,
+  "removed": "return cart.current - discount(cart.initial, cart.rate);",
+  "added": "return cart.current - discount(cart.current, cart.rate);",
+  "events": [
+    "a0",
+    "a1",
+    "c",
+    "r1"
+  ],
+  "steps": [
+    "Add Orbit headphones",
+    "Add Pulse speaker",
+    "Apply SAVE10",
+    "Remove Pulse speaker"
+  ],
+  "time": "2026-12-13T15:26:26.053Z",
+  "unit": "paise",
+  "fixture": "PP-001",
+  "fix": "Recalculate discount"
+}

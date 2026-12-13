@@ -1,0 +1,19 @@
+✔ shopping events reproduce the ₹80 gap and isolate a shortcut (6.136ms)
+✔ same final items but different coupon timing changes the verdict (0.8364ms)
+✔ empty, increase, decrease and remove entire product line (2.4231ms)
+✔ invalid or out of order traces are rejected (0.8356ms)
+✔ reproduce the stale coupon before applying the patch (1.9662ms)
+✔ reject a no-op (0.3344ms)
+✔ reject a hardcoded answer even when the reported example passes (0.2338ms)
+✔ never credit a passing baseline (0.2336ms)
+✔ discount depends only on the current basket across 2001 amounts (32.3442ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1754.8139
+PASS: invalid coupon, stale discount, cart replay, exported trace, shortcut rejection, restored history, mobile controls, no failure guard
+PASS: desktop, rejected shortcut, export, history, mobile replay, evidence, no page errors
