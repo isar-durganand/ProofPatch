@@ -5,6 +5,8 @@
 ## 13 December 2026
 ### [PR #1 · Recalculate SAVE10 after basket changes](https://github.com/isar-durganand/ProofPatch/pull/1)
 
+**Merged on 13 December 2026.** The owner separately authorized the merge after the PR review. The branch and PR jobs were green at recheck, and GitHub confirmed the expected head `c1082c6`. [Merge commit b622bb7](https://github.com/isar-durganand/ProofPatch/commit/b622bb780a9247b6afe257cc6bfcb1af25406fb5) landed on main. The [post-merge run](https://github.com/isar-durganand/ProofPatch/actions/runs/49137095122) passed. The pre-merge snapshot below is retained unchanged.
+
 The owner approved opening PP-001 and requesting Codex review after the preview. The base and SHA-256 review ID still matched. Git pushed [c1082c6](https://github.com/isar-durganand/ProofPatch/commit/c1082c6e681e0987b042c06884da955dee0938d7) and the PR was opened through GitHub's web interface. The preview workflow did not publish it. The [one-line diff](https://github.com/isar-durganand/ProofPatch/pull/1/files) matched the reviewed hunk exactly. Only release.js changed.
 
 | Evidence | Result |
