@@ -1,6 +1,6 @@
 from pathlib import Path
 import json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     assert '720' in page.locator('#receipts').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('a[href="#evidence"]')
-    assert page.locator('#evidence').is_visible()
+    expect(page.locator('#evidence')).to_be_visible()
     page.set_default_timeout(6000)
     page.set_viewport_size({"width":1320,"height":960})
     page.click('a[href="shop.html"]')
@@ -60,6 +60,7 @@ with sync_playwright() as p:
     page.click('#run')
     page.goto((root/'index.html').as_uri()+'#history')
     page.locator('#entries button').first.click()
+    expect(page.locator('#workspace')).to_be_visible()
     assert 'Remove Pulse speaker' in page.inner_text('#story')
     assert 'Rejected' in page.inner_text('#status')
     page.set_viewport_size({"width":390,"height":844})

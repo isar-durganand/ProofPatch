@@ -3,6 +3,8 @@
 [Repository](https://github.com/isar-durganand/ProofPatch) · [Actions](https://github.com/isar-durganand/ProofPatch/actions/workflows/check.yml)
 
 ## 13 December 2026
+The [first Linux Actions run](https://github.com/isar-durganand/ProofPatch/actions/runs/49132208106/job/151137703612) passed the Node tests and failed at the evidence tab. The test read visibility immediately after the hash change. The fix waits for the visible view using a retrying Playwright assertion and keeps the original condition. The same guard covers return navigation from history.
+
 The owner authorized public release, Actions and a first human-approved PR for the reviewed PP-001 release change. The local rehearsal is documented in [Phase 5](phase-5.md). It is not a hosted review. The public copy uses GitHub's no-reply address for author and committer privacy. All 14 development commits retain their messages, timestamps and parent order. Local paths and browser build details were removed, two environment-specific previews were omitted and the evidence checksum was refreshed. Commit IDs therefore differ from earlier local logs. Historical review IDs are not reusable.
 
 | Original local ID | Public commit |
