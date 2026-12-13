@@ -1,0 +1,179 @@
+{
+  "url": "https://github.com/isar-durganand/ProofPatch/pull/1",
+  "number": 1,
+  "base_sha": "b0e0c45259bae483abb232d638594b23fc6347a4",
+  "head_sha": "c1082c6e681e0987b042c06884da955dee0938d7",
+  "merged": false,
+  "state": "open",
+  "review_id": "e4b8266ddc5bb9f667e775e7f9b215ae98523d89596d46134b2e37f5a9381e5d",
+  "approval_scope": "Owner authorized opening PP-001 and requesting review. No merge authorization.",
+  "diff": "@@ -2,7 +2,7 @@\n const releaseCheckout = (() => {\n const discount = (amount, rate) => Math.round(amount * rate / 100);\n function original(cart) {\n-  return cart.current - discount(cart.initial, cart.rate);\n+  return cart.current - discount(cart.current, cart.rate);\n }\n return original;\n })();",
+  "connector_comments": [
+    {
+      "url": "https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676253393",
+      "author": "isar-durganand",
+      "updated_at": "2026-12-13T16:48:10Z"
+    },
+    {
+      "url": "https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676256312",
+      "author": "chatgpt-codex-connector[bot]",
+      "updated_at": "2026-12-13T16:49:36Z"
+    },
+    {
+      "url": "https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676274558",
+      "author": "chatgpt-codex-connector[bot]",
+      "updated_at": "2026-12-13T16:49:34Z"
+    }
+  ],
+  "code_review": {
+    "commit_sha": "c1082c6e681e0987b042c06884da955dee0938d7",
+    "has_any_findings": false,
+    "has_unresolved_findings": false,
+    "status": "completed"
+  },
+  "formal_reviews": 0,
+  "pr_job": {
+    "id": 151150738748,
+    "name": "verify",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 49136301561,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run node --test",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run python -m pip install playwright==1.66.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run python -m playwright install --with-deps chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run python tests/browser.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run python reproduce.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run python tests/report.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run python tests/diagnosis_test.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Run python repair.py --report runs/latest/replay.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Run python tests/repair_view.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Run python tests/delivery_test.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Verify release and enforce exact PR scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 31
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 32
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 33
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16685631479,
+      "name": "checkout-replay",
+      "digest": "sha256:13c221f99ccfad8a3445f3574acc9833a1ab8b02087ed4cc5bc1e11f0f1122b7",
+      "run": 49136301561
+    },
+    {
+      "id": 16685602926,
+      "name": "github-evidence",
+      "digest": "sha256:b3e0e36c01a8990c2e2d76dfca51786ddbfdcd41ed60a808f26cc1eee65124c3",
+      "run": 49136626196
+    }
+  ]
+}

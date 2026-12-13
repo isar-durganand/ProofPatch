@@ -3,6 +3,19 @@
 [Repository](https://github.com/isar-durganand/ProofPatch) · [Actions](https://github.com/isar-durganand/ProofPatch/actions/workflows/check.yml)
 
 ## 13 December 2026
+### [PR #1 · Recalculate SAVE10 after basket changes](https://github.com/isar-durganand/ProofPatch/pull/1)
+
+The owner approved opening PP-001 and requesting Codex review after the preview. The base and SHA-256 review ID still matched. Git pushed [c1082c6](https://github.com/isar-durganand/ProofPatch/commit/c1082c6e681e0987b042c06884da955dee0938d7) and the PR was opened through GitHub's web interface. The preview workflow did not publish it. The [one-line diff](https://github.com/isar-durganand/ProofPatch/pull/1/files) matched the reviewed hunk exactly. Only release.js changed.
+
+| Evidence | Result |
+|---|---|
+| [Branch run](https://github.com/isar-durganand/ProofPatch/actions/runs/49136189638) and [PR run](https://github.com/isar-durganand/ProofPatch/actions/runs/49136301561) | Both passed. The PR job checked the release formula and the one-file scope. |
+| [Manual Codex request](https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676253393) | Asked about quantity changes, removals, empty baskets, rounding and preserving the lab fixture. |
+| [Connector summary](https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676256312) and [review receipt](https://github.com/isar-durganand/ProofPatch/pull/1#issuecomment-7676274558) | Completed on c1082c6 with no findings. No follow-up edit was needed. |
+| [Evidence collection](https://github.com/isar-durganand/ProofPatch/actions/runs/49136626196) | Passed. The collector reads submitted reviews. The connector replied in the conversation, so the review links above supplement that artifact. |
+
+The PR was open and unmerged at capture. Approval to open the PR was separate from a formal GitHub approval, of which there were none. [Machine-readable snapshot](pp-001.json) includes the exact head, review result, job steps and artifact digests.
+
 ### Hosted verification
 
 | Check | Observed result |
