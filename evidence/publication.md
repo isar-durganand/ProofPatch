@@ -3,6 +3,26 @@
 [Repository](https://github.com/isar-durganand/ProofPatch) · [Actions](https://github.com/isar-durganand/ProofPatch/actions/workflows/check.yml)
 
 ## 13 December 2026
+### Hosted verification
+
+| Check | Observed result |
+|---|---|
+| [Public source](https://github.com/isar-durganand/ProofPatch/tree/b0e0c45259bae483abb232d638594b23fc6347a4) | The corrected base for PP-001 |
+| [Verify replay #2](https://github.com/isar-durganand/ProofPatch/actions/runs/49132460941) | Success, including the browser suite, diagnosis, patch replay and release validation |
+| [Checkout replay artifact](https://github.com/isar-durganand/ProofPatch/actions/runs/49132460941/artifacts/16683109113) | 1,974,161 bytes. Subject to GitHub artifact retention |
+| [Review checkout repair #1](https://github.com/isar-durganand/ProofPatch/actions/runs/49132700904) | Preview passed. Publication was skipped by design |
+
+The local preview and the hosted summary agreed on review ID `e4b8266ddc5bb9f667e775e7f9b215ae98523d89596d46134b2e37f5a9381e5d`. [Inspect the proposal](release.patch). Only release.js changes. SAVE10 uses the current subtotal. The proposed totals are ₹2,160 for both the speaker removal and extra earbuds examples. The unchanged lab reproduces ₹2,080 and ₹2,280 respectively. Validation passed 26 browser steps and 56,028 integer arithmetic checks.
+
+This publication log lives on the evidence branch to keep the reviewed base unchanged. Preview approval, PR creation, a submitted GitHub review and a merge are distinct milestones.
+
+### Codex CLI static review
+
+The first local review could not access its sandbox. A second attempt received an incomplete multiline diff and was discarded. The final request supplied the full staged release.js diff, resulting file, cart model, storefront wiring, probes and delivery runner as plain text. The reviewer was instructed to use only those materials. It found no actionable issue with the one-line change and confirmed that the browser validation code targets the release function. It did not run tests. See the [complete final response](codex-static-review.txt).
+
+This is a Codex CLI review of the proposed diff, separate from a GitHub connector review. At the time of preview, the code review settings required a GitHub connection. No human sign-off or hosted PR review is inferred from the CLI output.
+
+### First run and correction
 The [first Linux Actions run](https://github.com/isar-durganand/ProofPatch/actions/runs/49132208106/job/151137703612) passed the Node tests and failed at the evidence tab. The test read visibility immediately after the hash change. The fix waits for the visible view using a retrying Playwright assertion and keeps the original condition. The same guard covers return navigation from history.
 
 The owner authorized public release, Actions and a first human-approved PR for the reviewed PP-001 release change. The local rehearsal is documented in [Phase 5](phase-5.md). It is not a hosted review. The public copy uses GitHub's no-reply address for author and committer privacy. All 14 development commits retain their messages, timestamps and parent order. Local paths and browser build details were removed, two environment-specific previews were omitted and the evidence checksum was refreshed. Commit IDs therefore differ from earlier local logs. Historical review IDs are not reusable.
