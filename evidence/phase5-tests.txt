@@ -1,0 +1,41 @@
+✔ shopping events reproduce the ₹80 gap and isolate a shortcut (10.4002ms)
+✔ same final items but different coupon timing changes the verdict (4.8183ms)
+✔ empty, increase, decrease and remove entire product line (10.1155ms)
+✔ invalid or out of order traces are rejected (5.1692ms)
+✔ reproduce the stale coupon before applying the patch (10.9968ms)
+✔ reject a no-op (8.3412ms)
+✔ reject a hardcoded answer even when the reported example passes (0.2933ms)
+✔ never credit a passing baseline (0.2712ms)
+✔ discount depends only on the current basket across 2001 amounts (17.5113ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1757.1097
+PASS: invalid coupon, stale discount, cart replay, exported trace, shortcut rejection, restored history, mobile controls, no failure guard
+PASS: desktop, rejected shortcut, export, history, mobile replay, evidence, no page errors
+check.yml PASS YAML parsing and Bash syntax
+propose.yml PASS YAML parsing and Bash syntax
+review-record.yml PASS YAML parsing and Bash syntax
+test_approval_binds_diff_and_base (__main__.ReviewTests.test_approval_binds_diff_and_base) ... ok
+test_duplicate_and_drift (__main__.ReviewTests.test_duplicate_and_drift) ... ok
+test_invalid_evidence (__main__.ReviewTests.test_invalid_evidence) ... ok
+test_publish_rehearsal (__main__.ReviewTests.test_publish_rehearsal) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.527s
+
+OK
+test_approval_binds_diff_and_base (__main__.ReviewTests.test_approval_binds_diff_and_base) ... ok
+test_clean_clone_line_endings (__main__.ReviewTests.test_clean_clone_line_endings) ... ok
+test_duplicate_and_drift (__main__.ReviewTests.test_duplicate_and_drift) ... ok
+test_invalid_evidence (__main__.ReviewTests.test_invalid_evidence) ... ok
+test_publish_rehearsal (__main__.ReviewTests.test_publish_rehearsal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.095s
+
+OK

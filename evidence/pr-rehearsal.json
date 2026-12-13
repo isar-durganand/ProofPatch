@@ -1,0 +1,299 @@
+{
+  "base": "92f54e7c643c6f097b7bbb4b45a19d9d001be46e",
+  "state": "already fixed",
+  "reviewId": "689f28c4c9b80faa7c9101bd7a6c9678fd4fc987c6b9768352d88746bcd866d9",
+  "probes": 56028,
+  "cases": [
+    {
+      "name": "Speaker removal",
+      "steps": [
+        {
+          "code": "a0",
+          "label": "Add Orbit headphones",
+          "subtotal": 240000,
+          "expected": 240000,
+          "count": 1,
+          "coupon": false,
+          "original": 240000,
+          "release": 240000
+        },
+        {
+          "code": "a1",
+          "label": "Add Pulse speaker",
+          "subtotal": 320000,
+          "expected": 320000,
+          "count": 2,
+          "coupon": false,
+          "original": 320000,
+          "release": 320000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 320000,
+          "expected": 288000,
+          "count": 2,
+          "coupon": true,
+          "original": 288000,
+          "release": 288000
+        },
+        {
+          "code": "r1",
+          "label": "Remove Pulse speaker",
+          "subtotal": 240000,
+          "expected": 216000,
+          "count": 1,
+          "coupon": true,
+          "original": 208000,
+          "release": 216000
+        }
+      ]
+    },
+    {
+      "name": "Extra earbuds",
+      "steps": [
+        {
+          "code": "a2",
+          "label": "Add Loop earbuds",
+          "subtotal": 120000,
+          "expected": 120000,
+          "count": 1,
+          "coupon": false,
+          "original": 120000,
+          "release": 120000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 120000,
+          "expected": 108000,
+          "count": 1,
+          "coupon": true,
+          "original": 108000,
+          "release": 108000
+        },
+        {
+          "code": "a2",
+          "label": "Add Loop earbuds",
+          "subtotal": 240000,
+          "expected": 216000,
+          "count": 2,
+          "coupon": true,
+          "original": 228000,
+          "release": 216000
+        }
+      ]
+    },
+    {
+      "name": "Unchanged basket",
+      "steps": [
+        {
+          "code": "a0",
+          "label": "Add Orbit headphones",
+          "subtotal": 240000,
+          "expected": 240000,
+          "count": 1,
+          "coupon": false,
+          "original": 240000,
+          "release": 240000
+        },
+        {
+          "code": "a1",
+          "label": "Add Pulse speaker",
+          "subtotal": 320000,
+          "expected": 320000,
+          "count": 2,
+          "coupon": false,
+          "original": 320000,
+          "release": 320000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 320000,
+          "expected": 288000,
+          "count": 2,
+          "coupon": true,
+          "original": 288000,
+          "release": 288000
+        }
+      ]
+    },
+    {
+      "name": "Coupon removed",
+      "steps": [
+        {
+          "code": "a0",
+          "label": "Add Orbit headphones",
+          "subtotal": 240000,
+          "expected": 240000,
+          "count": 1,
+          "coupon": false,
+          "original": 240000,
+          "release": 240000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 240000,
+          "expected": 216000,
+          "count": 1,
+          "coupon": true,
+          "original": 216000,
+          "release": 216000
+        },
+        {
+          "code": "x",
+          "label": "Remove SAVE10",
+          "subtotal": 240000,
+          "expected": 240000,
+          "count": 1,
+          "coupon": false,
+          "original": 240000,
+          "release": 240000
+        },
+        {
+          "code": "a1",
+          "label": "Add Pulse speaker",
+          "subtotal": 320000,
+          "expected": 320000,
+          "count": 2,
+          "coupon": false,
+          "original": 320000,
+          "release": 320000
+        },
+        {
+          "code": "d0",
+          "label": "Decrease Orbit headphones",
+          "subtotal": 80000,
+          "expected": 80000,
+          "count": 1,
+          "coupon": false,
+          "original": 80000,
+          "release": 80000
+        }
+      ]
+    },
+    {
+      "name": "New mixed basket",
+      "steps": [
+        {
+          "code": "a2",
+          "label": "Add Loop earbuds",
+          "subtotal": 120000,
+          "expected": 120000,
+          "count": 1,
+          "coupon": false,
+          "original": 120000,
+          "release": 120000
+        },
+        {
+          "code": "a1",
+          "label": "Add Pulse speaker",
+          "subtotal": 200000,
+          "expected": 200000,
+          "count": 2,
+          "coupon": false,
+          "original": 200000,
+          "release": 200000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 200000,
+          "expected": 180000,
+          "count": 2,
+          "coupon": true,
+          "original": 180000,
+          "release": 180000
+        },
+        {
+          "code": "d1",
+          "label": "Decrease Pulse speaker",
+          "subtotal": 120000,
+          "expected": 108000,
+          "count": 1,
+          "coupon": true,
+          "original": 100000,
+          "release": 108000
+        },
+        {
+          "code": "a0",
+          "label": "Add Orbit headphones",
+          "subtotal": 360000,
+          "expected": 324000,
+          "count": 2,
+          "coupon": true,
+          "original": 340000,
+          "release": 324000
+        },
+        {
+          "code": "x",
+          "label": "Remove SAVE10",
+          "subtotal": 360000,
+          "expected": 360000,
+          "count": 2,
+          "coupon": false,
+          "original": 360000,
+          "release": 360000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 360000,
+          "expected": 324000,
+          "count": 2,
+          "coupon": true,
+          "original": 324000,
+          "release": 324000
+        },
+        {
+          "code": "r2",
+          "label": "Remove Loop earbuds",
+          "subtotal": 240000,
+          "expected": 216000,
+          "count": 1,
+          "coupon": true,
+          "original": 204000,
+          "release": 216000
+        }
+      ]
+    },
+    {
+      "name": "Last item removed",
+      "steps": [
+        {
+          "code": "a0",
+          "label": "Add Orbit headphones",
+          "subtotal": 240000,
+          "expected": 240000,
+          "count": 1,
+          "coupon": false,
+          "original": 240000,
+          "release": 240000
+        },
+        {
+          "code": "c",
+          "label": "Apply SAVE10",
+          "subtotal": 240000,
+          "expected": 216000,
+          "count": 1,
+          "coupon": true,
+          "original": 216000,
+          "release": 216000
+        },
+        {
+          "code": "r0",
+          "label": "Remove Orbit headphones",
+          "subtotal": 0,
+          "expected": 0,
+          "count": 0,
+          "coupon": true,
+          "original": -24000,
+          "release": 0
+        }
+      ]
+    }
+  ],
+  "unit": "paise"
+}

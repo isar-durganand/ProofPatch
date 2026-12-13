@@ -1,4 +1,10 @@
 # ProofPatch
+## Phase 5 · Human-approved GitHub pull requests
+
+[Review instructions](GITHUB.md) · [Local evidence](evidence/phase-5.md) · [Proposed release diff](evidence/release.patch) · [Store release mode](shop.html?build=release)
+
+In a Git checkout with the Phase 3 dependencies, run `python delivery.py` to preview the proposed repair in runs/delivery. The original lab stays reproducible. Publication requires a separate GitHub workflow dispatch. The project never automatically approves or merges a PR.
+
 ## Phase 4 · Offline AI repair
 
 Open the [repair report](evidence/repair.html), inspect the alternatives and switch between recordings. Download the proposed diff or the measurements. The demo baseline stays buggy on purpose.
