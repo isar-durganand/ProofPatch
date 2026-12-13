@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofPatch · Browser replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#152238;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#172c52;color:white}main,header div{margin:auto;width:min(1120px,94%)}
+header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{padding:15px 0}header strong{font-size:21px}small{font-size:13px;color:#52627a}
+h1{font-size:30px;letter-spacing:-1px;margin:18px 0 0}h2{font-size:17px;margin:0}
+button,select{border:1px solid #cbd4e3;border-radius:8px;background:white;padding:10px 13px;color:inherit;font:600 14px "Segoe UI",Arial;cursor:pointer}
+button:hover{border-color:#315beb}button:disabled{opacity:.5;cursor:default}
+#cases{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+#cases [aria-pressed=true]{background:#315beb;color:white;border-color:#315beb}
+.grid{display:grid;grid-template-columns:245px 1fr 1fr;gap:15px;margin:15px 0}
+article,aside{background:white;border:1px solid #dbe2ed;border-radius:14px;overflow:hidden;min-width:0}
+aside{padding:16px}aside button{width:100%;text-align:left;padding:12px;margin-top:10px;border:1px solid transparent}
+aside [aria-pressed=true]{background:#edf3ff;border-color:#315beb}aside small{display:block;margin-top:5px}
+#steps{max-height:530px;overflow:auto}img{width:100%;display:block}article .row{padding:14px 18px;border-bottom:1px solid #dbe2ed}
+output{font-size:21px;font-weight:700}.bad{color:#b33941}.good{color:#087253}
+#detail{background:white;padding:14px 18px;border-radius:10px;border:1px solid #dbe2ed}
+#verdict{font-size:17px;margin-right:10px}footer{padding:0 0 24px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}#steps{display:flex;overflow:auto}aside button{min-width:165px}article .row{padding:10px}}
+@media(max-width:570px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
+#download{color:#172c52}
+</style>
+<header><div><strong>ProofPatch</strong><span>Browser replay &nbsp; / &nbsp; PP-001</span><button id="download">Download JSON ↓</button></div></header>
+<main><div class="row"><div><h1>Checkout comparison</h1><small id="info"></small></div>
+<label>Compare original with <select id="mode"><option value="patched">Patched checkout</option><option value="shortcut">Hardcoded fix</option></select></label></div>
+<div id="cases"></div>
+<div id="detail" aria-live="polite"><strong id="verdict"></strong><span id="reason"></span></div>
+<div class="grid"><aside><div class="row"><h2>Recorded actions</h2></div><div id="steps"></div></aside>
+<article><div class="row"><h2>Original checkout</h2><output id="left"></output></div><img id="before" alt="Original basket screenshot"></article>
+<article><div class="row"><h2 id="title"></h2><output id="right"></output></div><img id="after" alt="Comparison basket screenshot"></article></div>
+<footer><small>Captured in separate browser contexts. Each amount is read from the displayed checkout. Select a step to see its screenshots. Verdicts include all recorded checks for the selected build.</small></footer>
+</main>
+<script>
+const report = /*RESULTS*/;
+const frames = /*FRAMES*/;
+const el = id=>document.getElementById(id);
+const money = n=> (n<0?'−':'')+'₹'+(Math.abs(n)/100).toLocaleString('en-IN');
+const all = report.cases.flatMap(c=>c.steps);
+let selected=0, step=0;
+function action(parent,text,click){
+ const b=document.createElement('button');
+ b.textContent=text; b.onclick=click; el(parent).append(b);return b;
+}
+function show(){
+ const mode=el('mode').value, current=report.cases[selected], s=current.steps[step];
+ const count=all.filter(x=>x[mode]===x.expected).length;
+ const pass=count===all.length;
+ el('info').textContent='Chromium '+report.browser+' · '+new Date(report.time).toLocaleString();
+ el('verdict').textContent=!pass?'Rejected':current.firstFailure?'Verified':'No failure';
+ el('verdict').className=pass?'good':'bad';
+ el('reason').textContent=(current.firstFailure?'Original first diverged at step '+current.firstFailure+'. ':'Original matched throughout. ')+count+' of '+all.length+' comparison steps passed across all recordings.';
+ el('title').textContent=el('mode').selectedOptions[0].textContent;
+ for(const [id,img,key] of [['left','before','original'],['right','after',mode]]){
+   el(id).textContent=money(s[key]);el(id).className=s[key]===s.expected?'good':'bad';
+   el(img).src='data:image/png;base64,'+frames[selected][key][step];
+ }
+ Array.from(el('cases').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+ Array.from(el('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+}
+function choose(i){
+ selected=i;
+ const c=report.cases[i];
+ step=(c.firstFailure||c.steps.length)-1;
+ el('steps').replaceChildren();
+ c.steps.forEach((s,j)=>{
+   const b=action('steps',(j+1)+'. '+s.label,()=>{step=j;show()});
+   const caption=document.createElement('small');
+   caption.textContent='Expected '+money(s.expected);
+   if(s.original!==s.expected){caption.textContent+=' · mismatch';caption.className='bad'}
+   b.append(caption);
+ });
+ show();
+ el('steps').children[step].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+report.cases.forEach((c,i)=>action('cases',c.name,()=>choose(i)));
+el('mode').onchange=show;
+el('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.download='proofpatch-replay.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+choose(0);
+</script></html>

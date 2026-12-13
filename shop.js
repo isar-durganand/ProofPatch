@@ -1,6 +1,12 @@
 const get = id => document.getElementById(id);
 const price = n => (n < 0 ? '−' : '') + '₹' + (Math.abs(n)/100).toLocaleString('en-IN');
 const start = ['a0','a1'];
+const mode = new URLSearchParams(location.search).get('build');
+const build = new Map([['original',original],['patched',candidate],['shortcut',shortcut]]).get(mode);
+if (build) {
+  document.querySelector('.guide').textContent = 'Browser replay · ' + mode;
+  get('verify').hidden = true;
+}
 let actions = [...start];
 get('products').innerHTML = catalog.map((item,i) => `
   <article><img src="product${i}.svg" alt=""><div class="info"><strong>${item.name}</strong>
@@ -8,8 +14,8 @@ get('products').innerHTML = catalog.map((item,i) => `
   <button data-event="a${i}" aria-label="Add ${item.name}">+ Add</button></div></div></article>`).join('');
 function render() {
   const {qty,cart,expected} = basket(actions);
-  const total = original(cart);
-  const patched = candidate(cart);
+  const total = (build || original)(cart);
+  const patched = build ? null : candidate(cart);
   const count = qty.reduce((a,b)=>a+b,0);
   get('count').textContent = '(' + count + ')';
   get('items').innerHTML = qty.map((n,i) => {
@@ -24,15 +30,20 @@ function render() {
   get('undo').disabled = !actions.length;
   get('apply').textContent = cart.rate ? 'Remove coupon' : 'Apply';
   get('code').readOnly = !!cart.rate;
-  get('summary').innerHTML = `<div class="line">Subtotal<strong>${price(cart.current)}</strong></div>
+  get('summary').innerHTML = build ? `
+    <div class="line">Subtotal<strong id="subtotal">${price(cart.current)}</strong></div>
+    <div class="line">Discount<strong>${price(total-cart.current)}</strong></div>
+    <div class="line">Checkout total<strong id="observed" style="font-size:24px">${price(total)}</strong></div>
+    <small>Browser replay · ${mode}</small>` : `<div class="line">Subtotal<strong>${price(cart.current)}</strong></div>
     <div class="line">Original discount<strong>${price(total-cart.current)}</strong></div>
     <div class="line">Original total<strong id="original">${price(total)}</strong></div>
     <div class="line">Patched total<strong id="patched">${price(patched)}</strong></div>
     <p class="${total===expected?'note':'bad'}">${total!==expected ? price(Math.abs(total-expected))+' '+(total<expected?'under':'over')+' the expected total of '+price(expected)+'.' : cart.rate?'Totals match. Change the basket to test the coupon.':'Apply SAVE10 for 10% off.'}</p>`;
   get('timeline').innerHTML = actions.map((action,i) =>
-    '<li>'+describeEvent(action)+'<span>'+price(original(basket(actions.slice(0,i+1)).cart))+'</span></li>').join('');
+    '<li>'+describeEvent(action)+'<span>'+price((build || original)(basket(actions.slice(0,i+1)).cart))+'</span></li>').join('');
   get('timeline').scrollTop = get('timeline').scrollHeight;
   get('emptyLog').textContent = actions.length ? 'Amounts show the original total after each step.' : 'No activity yet.';
+  if (build) get('emptyLog').textContent = 'Recorded checkout totals';
 }
 function update(next) {
   try { basket(next); } catch(error) { get('message').textContent=error.message; return; }
