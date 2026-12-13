@@ -1,0 +1,34 @@
+nav{flex-wrap:wrap}
+.shop{display:grid;grid-template-columns:1.72fr 1fr;gap:24px;align-items:start}
+.shop>div{min-width:0}
+.guide{background:#172c52;color:white;border-radius:14px;padding:22px 25px}
+.guide p{color:#d6e5fc;margin:6px 0 0;max-width:60ch}
+#products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+#products article{padding:0;overflow:hidden}
+img{display:block;width:100%}
+.info{padding:15px}
+.info small{display:block;margin:2px 0 15px}
+.info button,.events button,#clear{font-size:13px;color:#214fc8;padding:0 9px;min-height:34px}
+button:disabled{opacity:.5;cursor:default}
+.item{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;font-size:14px;padding:18px 0;border-bottom:1px solid #e2e7ef}
+.item img{border-radius:8px}
+.controls{display:flex;align-items:center;gap:9px;margin-top:7px}
+.controls button{min-height:29px;padding:0 9px}
+.controls .remove{font-size:12px;border:0;color:#52627a;text-decoration:underline;padding:0}
+#coupon{margin:16px 0}
+input{width:100%;min-width:0;border-radius:8px;border:1px solid #cbd4e3;padding:12px;font:600 15px Consolas,monospace}
+input:read-only{background:#def7ed;color:#087253}
+#coupon .line{margin-top:6px}
+#apply{white-space:nowrap}
+#message{color:#a02b33}
+#summary .line{margin:10px 0}
+#summary p{font-size:14px;padding:12px}
+#original,#patched{font-size:20px}
+#verify{width:100%;margin-bottom:10px}
+#cart>small{display:block;text-align:center}
+#timeline{padding-left:24px;max-height:145px;overflow:auto;font-size:14px}
+li{padding:6px 8px}
+li::marker{color:#536479}
+li span{float:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.shop{grid-template-columns:1fr}.shop>div{display:contents}.events{order:4}#products{margin:0}}
+@media(max-width:600px){#products{grid-template-columns:1fr;gap:7px}#products article{display:flex;align-items:center}#products img{width:74px}.info{display:flex;flex:1;align-items:center;justify-content:space-between;gap:6px;padding:8px;font-size:13px}.info small{display:none}.info .line{flex-direction:column;gap:2px}.item{grid-template-columns:40px 1fr auto;gap:7px}.shop{gap:14px}.guide{padding:16px}nav{gap:10px;font-size:12px}}

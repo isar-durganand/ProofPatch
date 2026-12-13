@@ -5,7 +5,7 @@ header{background:white;border-bottom:1px solid #dfe4ef}
 header .wrap,.line,.brand,nav,.bar{display:flex;align-items:center}
 header .wrap{gap:55px}
 .brand{gap:9px;font-size:22px;letter-spacing:-1px}
-nav{gap:28px}
+nav{gap:28px;flex-wrap:wrap}
 a{color:#2451d1}
 nav a{text-decoration:none;color:#52627a;font-weight:600;padding:23px 0;border-bottom:3px solid transparent}
 .active,nav a:hover{color:#315beb;border-color:currentColor}

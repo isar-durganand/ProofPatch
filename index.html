@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProofPatch · Checkout lab</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><div class="wrap"><strong class="brand"><svg width="34" height="36" viewBox="0 0 34 36"><path fill="#315beb" d="M2 6 17 1 32 6V17Q31 28 17 35 3 28 2 17Z"/><path d="m9 17 5 5 11-12" fill="none" stroke="white" stroke-width="3.5"/></svg>ProofPatch</strong>
-<nav><a href="#workspace">Workspace</a><a href="#history">Run history</a><a href="#evidence">Evidence pack</a></nav><small class="local">● &nbsp; Local demo</small></div></header>
+<nav><a href="#workspace">Workspace</a><a href="shop.html">Store</a><a href="#history">Run history</a><a href="#evidence">Evidence pack</a></nav><small class="local">● &nbsp; Local demo</small></div></header>
 <main class="wrap">
 <section id="workspace">
 <div class="line heading"><div><small>Checkout lab &nbsp; / &nbsp; PP-001</small><h1>Stale coupon after cart changes</h1></div><button id="save">↓ &nbsp; Export JSON</button></div>
@@ -16,9 +16,13 @@
 <article class="source"><div class="line"><h2>Patch preview</h2><code>checkout.js</code></div><pre id="diff"></pre></article>
 </section>
 <section id="history" hidden><h1>Run history</h1><p>Last 20 manual runs in this browser. Select a run to replay its settings with the current code.</p><div id="entries"></div></section>
-<section id="evidence" hidden><h1>Codex evidence pack</h1><article><h2>Day 1 · 13 December 2026</h2>
+<section id="evidence" hidden><h1>Codex evidence pack</h1>
+<article><h2>Phase 2 · Interactive audio store</h2>
+<p><a href="shop.html">Open the store</a>, apply SAVE10, remove the speaker and verify the basket. The workspace runs your recorded actions alongside the seven original checks.</p>
+<p><a href="evidence/phase-2.md">Design and engineering record</a> · <a href="evidence/shop.png">Store screenshot</a> · <a href="evidence/trace.json">Browser export</a> · <a href="evidence/phase2-tests.txt">Test results</a></p></article><br>
+<article><h2>Day 1 · 13 December 2026</h2>
 <p>Can a patch pass the reported example and still be wrong? Run “Hardcode ₹2,160” on the speaker scenario. The first check passes, but six others catch the shortcut.</p>
 <p>Codex built a local checkout fixture with two cart snapshots and fixed expectations. Each run compares the same inputs before and after the selected change. No external repository or AI service is connected.</p>
 <p><a href="evidence/day-01.md">Research, plan and design log</a> · <a href="evidence/results.md">Engineering record</a> · <a href="evidence/test.txt">Test output</a> · <a href="evidence/run.json">Recorded replay</a> · <a href="AGENTS.md">Agent instructions</a></p>
 <details><summary>How to audit the result</summary><p>Open checkout.js and compare the two return expressions. Run node --test at the project root. Export the workspace report to inspect every expected and observed amount in paise. The browser history is local and editable, so use source and tests to verify claims.</p></details></article></section>
-</main><script src="checkout.js"></script><script src="app.js"></script></body></html>
+</main><script src="checkout.js"></script><script src="basket.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audio store · ProofPatch</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css"></head>
+<body><header><div class="wrap"><strong class="brand">ProofPatch</strong><nav><a href="index.html">Workspace</a><a class="active" href="shop.html" aria-current="page">Store</a><a href="index.html#history">Run history</a><a href="index.html#evidence">Evidence pack</a></nav><small class="local">● &nbsp; Local demo</small></div></header>
+<main class="wrap">
+<div class="line heading"><div><small>Checkout lab &nbsp; / &nbsp; PP-001</small><h1>Audio store</h1></div><button id="reset">Reset basket</button></div>
+<div class="shop">
+<div>
+<div class="guide"><h2>Can you spot the stale discount?</h2><p>Start with the two items in your basket. Apply <strong>SAVE10</strong>, then remove the speaker. Compare the totals below your basket.</p></div>
+<div id="products"></div>
+<article class="events"><div class="line"><h2>Shopping activity</h2><button id="undo">Undo last</button></div><ol id="timeline"></ol><small id="emptyLog"></small></article>
+</div>
+<article id="cart"><div class="line"><h2>Your basket <small id="count"></small></h2><button id="clear">Clear</button></div>
+<div id="items"></div>
+<form id="coupon"><label for="code">Coupon code</label><div class="line"><input id="code" value="SAVE10" autocomplete="off"><button id="apply">Apply</button></div></form>
+<p id="message" role="alert"></p>
+<div aria-live="polite" id="summary"></div>
+<button class="primary" id="verify">Verify this basket →</button>
+<small>Simulation only. No orders or payments.</small>
+</article></div></main>
+<script src="checkout.js"></script><script src="basket.js"></script><script src="shop.js"></script></body></html>
