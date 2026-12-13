@@ -1,4 +1,15 @@
 # ProofPatch
+
+[![Verify replay](https://github.com/isar-durganand/ProofPatch/actions/workflows/check.yml/badge.svg)](https://github.com/isar-durganand/ProofPatch/actions/workflows/check.yml)
+
+ProofPatch reproduces a stale checkout discount, generates a one-line repair and checks it in independent browser sessions. It runs offline on a controlled audio store. A human decides whether to publish a pull request.
+
+**[Codex Evidence Pack](evidence/publication.md)** · [Day 1](evidence/day-01.md) · [Store](evidence/phase-2.md) · [Replay](evidence/phase-3.md) · [Repair](evidence/phase-4.md) · [GitHub](evidence/phase-5.md)
+
+Download the source and open **index.html** to explore the lab. For a quick demonstration open **evidence/repair.html** locally and select a recording. These reports work without a server or API key.
+
+![ProofPatch browser comparison](evidence/shop.png)
+
 ## Phase 5 · Human-approved GitHub pull requests
 
 [Review instructions](GITHUB.md) · [Local evidence](evidence/phase-5.md) · [Proposed release diff](evidence/release.patch) · [Store release mode](shop.html?build=release)
