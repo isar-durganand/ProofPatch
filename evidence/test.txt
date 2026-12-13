@@ -1,0 +1,13 @@
+✔ reproduce the stale coupon before applying the patch (2.2596ms)
+✔ reject a no-op (0.3583ms)
+✔ reject a hardcoded answer even when the reported example passes (0.2448ms)
+✔ never credit a passing baseline (0.2737ms)
+✔ discount depends only on the current basket across 2001 amounts (141.5004ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6962.7688
