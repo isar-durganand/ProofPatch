@@ -1,0 +1,7 @@
+Speaker removal Verified first mismatch 4
+Extra earbuds Verified first mismatch 3
+Unchanged basket No failure first mismatch None
+Coupon removed No failure first mismatch None
+Your recording Verified first mismatch 4
+Browser version withheld screenshots 57
+PASS: all report steps, screenshots, controls, malformed events, JSON download and 390px viewport

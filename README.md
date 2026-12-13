@@ -1,4 +1,24 @@
 # ProofPatch
+## Phase 3 · Automated browser reproduction
+
+Open the [offline comparison](evidence/replay.html) for an immediate demo. Choose a recorded action, then switch from the patched checkout to the hardcoded fix. The last speaker total looks right in both runs. The other actions reveal the shortcut.
+
+On this Windows checkout, double-click replay.cmd to generate a fresh comparison and open it locally. Python and Chrome are required. For a new clone install Playwright as documented under Reproduce below. From the project root run
+
+```sh
+python reproduce.py
+python tests/report.py
+python reproduce.py --trace evidence/trace.json --out runs/imported
+python tests/report.py runs/imported
+```
+
+
+
+Outputs go to runs/latest unless --out is specified. Each run replaces the HTML and JSON in its output directory. Check the exit status before using a report. To import your own basket, use Store → Verify this basket → Export JSON and pass that file to --trace. Only store exports with 1–100 events are accepted. Preset-only reports have no events. Keep both the trace and the report for future comparisons.
+
+[Engineering notes](evidence/phase-3.md) · [Measurements](evidence/replay.json) · [Tests](evidence/phase3-tests.txt)
+
+## Checkout lab
 A local lab for catching checkout fixes that only work on one example.
 
 **[Day 1 plan](evidence/day-01.md) · [Engineering evidence](evidence/results.md) · [Tests](tests/checkout.test.js)**
@@ -32,4 +52,4 @@ The browser test uses installed Chrome on Windows when available, otherwise Play
 checkout.js contains controlled snapshots, explicit expected totals and three prewritten implementations. app.js renders those results. The preview shows the executed return statements. Nothing rewrites the user's files. Browser checks exercise ProofPatch itself. No automatic bug discovery, generated fixes, external checkout recording or GitHub integration yet.
 
 ## Next experiment
-Phase 2 adds basket.js for event replay. The original seven controls remain fixed. The next experiment is automated execution of the recorded actions in two separate storefront browser contexts, with screenshots for each action.
+Phase 3 adds independent browser contexts and per-step evidence. A future experiment could compare proposed code changes against this fixed baseline.
