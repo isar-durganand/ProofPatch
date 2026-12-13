@@ -40,7 +40,10 @@ def expected_release(source, edit):
 def proposal(record, source, raw, diff, current):
     require(record['verdict']=='Verified' and record['sourceLF_SHA256']==digest(source.encode()),
             'Unverified or stale repair')
-    require(record['reportSHA256']==digest(raw), 'Recording changed')
+    # The original Phase 4 snapshot was hashed on Windows before Git normalized it.
+    lf = raw.replace(b'\r\n',b'\n')
+    require(record['reportSHA256'] in {digest(lf),digest(lf.replace(b'\n',b'\r\n'))},
+            'Recording changed')
     require(record['patchSHA256']==digest(diff) and diff==record['patch'].encode(), 'Patch changed')
     _,rows = read_cases(json.loads(raw))
     edit = infer(rows,source)

@@ -35,6 +35,11 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             proposal(*self.inputs,self.before+'// edited')
 
+    def test_clean_clone_line_endings(self):
+        lf = self.raw.replace(b'\r\n',b'\n')
+        for raw in (lf,lf.replace(b'\n',b'\r\n')):
+            self.assertEqual(proposal(self.data,self.source,raw,self.diff,self.before)[2],self.delta)
+
     def test_invalid_evidence(self):
         for position,extra in [(1,' '),(2,b' '),(3,b' ')]:
             args = self.inputs[:]
