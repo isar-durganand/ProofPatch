@@ -2,7 +2,7 @@
 const releaseCheckout = (() => {
 const discount = (amount, rate) => Math.round(amount * rate / 100);
 function original(cart) {
-  return cart.current - discount(cart.initial, cart.rate);
+  return cart.current - discount(cart.current, cart.rate);
 }
 return original;
 })();
