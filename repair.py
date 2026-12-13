@@ -44,7 +44,7 @@ def read_cases(data):
 
 def verify_copy(folder, source, diff, cases):
     # Copy only the local fixture. Disable the existing reference implementation.
-    for name in ['shop.html','shop.css','style.css','shop.js','basket.js',
+    for name in ['shop.html','shop.css','style.css','shop.js','basket.js','release.js',
                  'product0.svg','product1.svg','product2.svg']:
         shutil.copyfile(ROOT/name,folder/name)
     isolated = source[:source.index('function candidate(')] + (

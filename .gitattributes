@@ -1,2 +1,3 @@
 evidence/checkout.patch text eol=lf
 evidence/replay.json text eol=lf
+evidence/release.patch text eol=lf

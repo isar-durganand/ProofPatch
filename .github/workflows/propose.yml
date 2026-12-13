@@ -1,0 +1,93 @@
+name: Review checkout repair
+on:
+  workflow_dispatch:
+    inputs:
+      review_id:
+        description: Leave empty to preview. To publish, paste the reviewed ID.
+        required: false
+        type: string
+      publish:
+        description: I reviewed this diff. Open its PR and request Codex review.
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: checkout-release-proposal
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      approval: ${{ steps.verify.outputs.approval }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install playwright==1.66.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node --test
+      - run: python tests/delivery_test.py
+      - run: python delivery.py
+      - id: verify
+        env:
+          APPROVAL: ${{ inputs.review_id }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          cat runs/delivery/body.md >> "$GITHUB_STEP_SUMMARY"
+          echo '```diff' >> "$GITHUB_STEP_SUMMARY"
+          cat runs/delivery/release.patch >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          test "$(jq -r .state runs/delivery/validation.json)" = proposed
+          id=$(jq -r .reviewId runs/delivery/validation.json)
+          if [ "$PUBLISH" = true ]; then
+            test "$APPROVAL" = "$id"
+            echo "approval=$id" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-release
+          path: runs/delivery/
+  publish:
+    needs: preview
+    if: inputs.publish && needs.preview.outputs.approval != ''
+    runs-on: ubuntu-latest
+    environment: proofpatch-review
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-release
+          path: runs/delivery
+      - name: Publish only the approved release file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVAL: ${{ needs.preview.outputs.approval }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$( (printf '%s\n' "$GITHUB_SHA"; cat runs/delivery/release.patch) | sha256sum | cut -d' ' -f1)" = "$APPROVAL"
+          branch="proofpatch/pp-001-$GITHUB_SHA"
+          git switch -c "$branch"
+          git apply --index runs/delivery/release.patch
+          test "$(git diff --cached --name-only)" = release.js
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Recalculate SAVE10 against the current basket"
+          git push origin "HEAD:refs/heads/$branch"
+          url=$(gh pr create --base main --head "$branch" --title "PP-001 · Recalculate SAVE10 after basket changes" --body-file runs/delivery/body.md)
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$url" --body '@codex review Focus on coupon recalculation, empty baskets and rounding. Check that the original fixture is unchanged.'
+          echo "Requested Codex review. Check the PR for an actual response." >> "$GITHUB_STEP_SUMMARY"

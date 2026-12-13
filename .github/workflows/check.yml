@@ -7,6 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -22,6 +25,23 @@ jobs:
       - run: python tests/diagnosis_test.py
       - run: python repair.py --report runs/latest/replay.json
       - run: python tests/repair_view.py
+      - run: python tests/delivery_test.py
+      - name: Verify release and enforce exact PR scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$BRANCH" == proofpatch/pp-001-* ]]; then
+            test "$BRANCH" = "proofpatch/pp-001-$BASE"
+            test "$(git diff --name-only "$BASE...$HEAD_SHA")" = release.js
+            python delivery.py --require-fixed
+          elif [[ -n "$BASE" ]] && ! git diff --quiet "$BASE...$HEAD_SHA" -- release.js; then
+            python delivery.py --require-fixed
+          else
+            python delivery.py
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: checkout-replay
@@ -29,3 +49,4 @@ jobs:
             runs/latest/replay.html
             runs/latest/replay.json
             runs/repair/
+            runs/delivery/

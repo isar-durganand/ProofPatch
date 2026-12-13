@@ -1,0 +1,36 @@
+name: Collect PR evidence
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number
+        type: number
+        required: true
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record GitHub responses for the current head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.number }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/pulls/$PR" --jq '{url:.html_url,head:.head.sha,base:.base.sha,merged,updated_at}' > pull.json
+          head=$(jq -r .head pull.json)
+          gh api --paginate --slurp "$repo/pulls/$PR/reviews" | jq --arg h "$head" '[.[][] | select(.commit_id==$h) | {url:.html_url, state,submitted_at,reviewer:.user.login,kind:.user.type}]' > reviews.json
+          gh api --paginate --slurp "$repo/commits/$head/check-runs" | jq '[.[].check_runs[] | {name,status,conclusion,url:.html_url}]' > checks.json
+          jq -n --slurpfile pr pull.json --slurpfile reviews reviews.json --slurpfile checks checks.json '{pr:$pr[0],reviews:$reviews[0],checks:$checks[0],capturedAt:(now|todate)}' > github-evidence.json
+          test "$(gh api "$repo/pulls/$PR" --jq .head.sha)" = "$head"
+          echo "Head $head. Only submitted reviews on this commit are listed. Pending comments are not approval." >> "$GITHUB_STEP_SUMMARY"
+          echo "Review records from the Codex connector: $(jq '[.[]|select(.reviewer=="chatgpt-codex-connector[bot]")]|length' reviews.json)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-evidence
+          path: github-evidence.json

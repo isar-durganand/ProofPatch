@@ -2,7 +2,7 @@ const get = id => document.getElementById(id);
 const price = n => (n < 0 ? '−' : '') + '₹' + (Math.abs(n)/100).toLocaleString('en-IN');
 const start = ['a0','a1'];
 const mode = new URLSearchParams(location.search).get('build');
-const build = new Map([['original',original],['patched',candidate],['shortcut',shortcut]]).get(mode);
+const build = new Map([['original',original],['patched',candidate],['shortcut',shortcut],['release',releaseCheckout]]).get(mode);
 if (build) {
   document.querySelector('.guide').textContent = 'Browser replay · ' + mode;
   get('verify').hidden = true;
