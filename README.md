@@ -1,4 +1,21 @@
 # ProofPatch
+## Phase 4 · Offline AI repair
+
+Open the [repair report](evidence/repair.html), inspect the alternatives and switch between recordings. Download the proposed diff or the measurements. The demo baseline stays buggy on purpose.
+
+On this Windows checkout, double-click repair.cmd. On a fresh clone install Git, Node 24, Python and Playwright using the setup below. Run from the project root.
+
+```sh
+python tests/diagnosis_test.py
+python repair.py
+python tests/repair_view.py
+git apply --check runs/repair/checkout.patch
+```
+
+The default input is evidence/replay.json. To use fresh or imported browser work, first run Phase 3, then use `python repair.py --report runs/latest/replay.json` or point it to the imported replay.json. Use --out for a new results folder. Only use results from a completed successful run. A failure may leave an older report in the same folder.
+
+The local classifier and expression search support the supplied checkout formula family only. No hosted model, external project ingestion or automatic repository edit. Review [the method and its limitations](evidence/phase-4.md).
+
 ## Phase 3 · Automated browser reproduction
 
 Open the [offline comparison](evidence/replay.html) for an immediate demo. Choose a recorded action, then switch from the patched checkout to the hardcoded fix. The last speaker total looks right in both runs. The other actions reveal the shortcut.

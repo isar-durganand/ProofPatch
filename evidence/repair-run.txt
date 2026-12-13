@@ -1,0 +1,2 @@
+Generated: cart.current - discount(cart.current, cart.rate)
+PASS: 26 browser pairs, 56028 JS arithmetic checks

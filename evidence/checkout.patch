@@ -1,0 +1,7 @@
+--- a/checkout.js
++++ b/checkout.js
+@@ -3,3 +3,3 @@
+ function original(cart) {
+-  return cart.current - discount(cart.initial, cart.rate);
++  return cart.current - discount(cart.current, cart.rate);
+ }

@@ -1,0 +1,32 @@
+test_clean_baseline (__main__.DiagnosisTests.test_clean_baseline) ... ok
+test_counterfactual_mutations (__main__.DiagnosisTests.test_counterfactual_mutations) ... ok
+test_insufficient_directions (__main__.DiagnosisTests.test_insufficient_directions) ... ok
+test_missing_control (__main__.DiagnosisTests.test_missing_control) ... ok
+test_no_answer_leakage (__main__.DiagnosisTests.test_no_answer_leakage) ... ok
+test_source_mismatch (__main__.DiagnosisTests.test_source_mismatch) ... ok
+test_unknown_fault (__main__.DiagnosisTests.test_unknown_fault) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.957s
+
+OK
+✔ shopping events reproduce the ₹80 gap and isolate a shortcut (5.7864ms)
+✔ same final items but different coupon timing changes the verdict (0.7955ms)
+✔ empty, increase, decrease and remove entire product line (5.1326ms)
+✔ invalid or out of order traces are rejected (1.5254ms)
+✔ reproduce the stale coupon before applying the patch (8.4955ms)
+✔ reject a no-op (0.3729ms)
+✔ reject a hardcoded answer even when the reported example passes (0.2991ms)
+✔ never credit a passing baseline (0.272ms)
+✔ discount depends only on the current basket across 2001 amounts (12.3591ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 883.3639
+PASS: invalid coupon, stale discount, cart replay, exported trace, shortcut rejection, restored history, mobile controls, no failure guard
+PASS: desktop, rejected shortcut, export, history, mobile replay, evidence, no page errors
+PASS: evidence viewer, all recordings, download hashes, unchanged baseline and mobile width
